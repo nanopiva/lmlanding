@@ -1,0 +1,72 @@
+.card {
+  position: relative;
+}
+
+.cardInner {
+  position: relative;
+  will-change: transform;
+  width: 100%;
+  height: 100%;
+  padding: 3rem;
+  display: flex;
+  gap: 4em;
+
+  /* ELIMINADO: border: 1px solid ... (Ahora lo maneja el inline style) */
+  /* CAMBIO: Solo dejamos el border-width base por si acaso, o border-radius */
+  border: 1px solid transparent;
+
+  /* Sombra externa fuerte para ayudar a separar visualmente las cartas apiladas */
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.cardContent {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Títulos */
+.h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  /* Sutil sombra al texto para legibilidad */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.cardContent p {
+  font-size: 1.25rem;
+  font-weight: 400; /* Un poco más fino para elegancia */
+  opacity: 0.8; /* Grisáceo para jerarquía */
+  max-width: 90%;
+  color: #cccccc; /* Gris claro */
+}
+
+.cardImg {
+  flex: 1;
+  aspect-ratio: 16/9;
+  border-radius: 1rem;
+  overflow: hidden;
+  /* Sombra interna para darle profundidad a la imagen */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Marco fino a la imagen */
+}
+
+@media (max-width: 900px) {
+  .h1 {
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+  }
+
+  .cardImg,
+  .cardContent p {
+    display: none;
+  }
+
+  .card {
+    height: 300px;
+  }
+}

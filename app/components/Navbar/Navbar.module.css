@@ -1,0 +1,150 @@
+/* app/components/Navbar/Navbar.module.css */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 3rem;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+/* ESTADO SCROLLED */
+.scrolled {
+  background-color: rgba(10, 10, 10, 0.7); /* Gris oscuro transparente */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1rem 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- LOGO --- */
+.logoContainer {
+  display: flex;
+  align-items: baseline;
+  cursor: pointer;
+}
+
+.logoText {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+}
+
+.logoDot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--neon-cyan);
+  border-radius: 50%;
+  margin-left: 4px;
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* --- ENLACES (CENTRO) --- */
+.navLinks {
+  display: flex;
+  gap: 3rem;
+}
+
+.link {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.link:hover {
+  color: var(--text-main);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--neon-cyan);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+.ctaWrapper {
+  display: flex;
+  align-items: center;
+}
+
+/* =========================================
+   OPCIONES DE BOTÓN (Elegí una en el .tsx)
+   ========================================= */
+
+/* OPCIÓN 3: "THE GRADIENT FORCE" (Llamativo / Ventas) */
+.btnOption3 {
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet));
+  color: black; /* Texto oscuro para legibilidad sobre neón */
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.7rem 2rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Efecto de brillo al hover */
+.btnOption3::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-violet), var(--neon-cyan));
+  z-index: -1;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+.btnOption3:hover::before {
+  opacity: 1; /* Invierte el gradiente al hover */
+}
+
+.btnOption3:hover {
+  box-shadow: 0 0 25px rgba(138, 43, 226, 0.5);
+  transform: scale(1.05);
+  color: white;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .navLinks {
+    display: none;
+  }
+  .header {
+    padding: 1.5rem;
+  }
+  .scrolled {
+    padding: 1rem 1.5rem;
+  }
+}

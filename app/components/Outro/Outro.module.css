@@ -1,0 +1,60 @@
+.h1Outro {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0;
+
+  background: linear-gradient(to bottom, #ffffff, #888888);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.outro {
+  position: relative;
+  width: 100vw;
+  /* CAMBIO CLAVE: Pantalla completa */
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ESTILO DE FONDO */
+  background-color: #030303;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.04) 0%,
+    transparent 70%
+  );
+}
+
+.container {
+  text-align: center;
+  padding: 0 2rem;
+  max-width: 1200px;
+}
+
+.label {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 1rem;
+  /* Mantenemos el violeta para diferenciar sección */
+  color: var(--neon-violet);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .outro {
+    height: 90vh;
+  }
+  .h1Outro {
+    font-size: 2.5rem;
+  }
+}

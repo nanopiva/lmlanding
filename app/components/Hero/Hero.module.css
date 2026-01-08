@@ -1,0 +1,166 @@
+/* --- HERO SECTION (LAYOUT) --- */
+.heroWrapper {
+  display: grid;
+  grid-template-columns: 0.45fr 0.55fr;
+  align-items: center;
+
+  /* CAMBIO: Usar 100dvh para asegurar pantalla completa real */
+  min-height: 100dvh;
+  /* Eliminamos el margin-top negativo si existía o ajustes raros */
+
+  gap: 0;
+  position: relative;
+  width: 100%;
+}
+
+/* Columna Izquierda (Texto) */
+.heroContent {
+  position: relative;
+  z-index: 20;
+  padding-right: 1rem;
+}
+
+.heroContent h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 1.5rem 0;
+  line-height: 1.1;
+}
+
+.textHighlight {
+  color: transparent;
+  background-clip: text;
+  background-image: linear-gradient(to right, #fff, #999);
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #888;
+  max-width: 35rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+/* TAG ANIMADO */
+.tag-box {
+  position: relative;
+  width: fit-content;
+  padding: 2px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #656565, #7f42a7, #6600c5, #5300a0);
+  background-size: 200%;
+  animation: animationGradient 3s linear infinite;
+}
+
+@keyframes animationGradient {
+  to {
+    background-position: 200%;
+  }
+}
+
+.tag {
+  background-color: var(--bg-main, #000);
+  color: white;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* BOTONES */
+.buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-get-started {
+  text-decoration: none;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-get-started:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-signing-main {
+  text-decoration: none;
+  background-color: var(--neon-cyan, #fff);
+  color: black;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.btn-signing-main:hover {
+  opacity: 0.9;
+  box-shadow: 0 0 20px var(--neon-cyan, rgba(255, 255, 255, 0.5));
+}
+
+/* --- COLUMNA DERECHA (ROBOT) --- */
+.heroVisual {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140%;
+  height: 110vh;
+  margin-top: -15vh;
+  margin-left: -20%;
+  margin-right: -20%;
+}
+
+.splineCanvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .heroContent h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroWrapper {
+    min-height: 100dvh;
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    align-content: start;
+  }
+  .heroContent {
+    padding-right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    order: 1;
+  }
+  .description {
+    margin: 0 auto 2rem auto;
+  }
+  .heroVisual {
+    width: 100%;
+    height: 50vh;
+    margin: 0;
+    margin-bottom: -2rem;
+    order: 0;
+  }
+  .buttons {
+    justify-content: center;
+  }
+}

@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// 1. DM Sans: Al ser Variable Font (100..1000 en tu imagen),
+// no hace falta definir 'weight'. Next.js carga todo el rango automáticamente.
+const dmSans = DM_Sans({
   subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// 2. DM Mono: Tu imagen pide 300, 400, 500 e itálicas.
+// Al no ser variable (o al pedir pesos fijos), debemos listarlos explícitamente.
+const dmMono = DM_Mono({
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"], // Agregamos italic porque la URL tiene "1,300..."
+  variable: "--font-dm-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -23,10 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="es">
+      <body className={`${dmSans.variable} ${dmMono.variable} antialiased`}>
         {children}
       </body>
     </html>

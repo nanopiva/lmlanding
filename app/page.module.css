@@ -1,0 +1,63 @@
+/* Wrapper general */
+.mainWrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+}
+
+/* --- NUEVO FONDO CSS (Sin imágenes) --- */
+.backgroundContainer {
+  position: fixed; /* Fijo para que no scrollee */
+  inset: 0; /* Ocupa toda la pantalla (top/bottom/left/right: 0) */
+  z-index: 0;
+  pointer-events: none;
+
+  /* FONDO BASE */
+  background-color: #050505;
+
+  /* GRADIENTES DE LUZ (Efecto Atmosphere) */
+  background-image: 
+    /* Luz Violeta tenue arriba a la izquierda */ radial-gradient(
+      circle at 15% 10%,
+      rgba(138, 43, 226, 0.15) 0%,
+      transparent 40%
+    ),
+    /* Luz Cian tenue abajo a la derecha */
+      radial-gradient(
+        circle at 85% 80%,
+        rgba(0, 255, 242, 0.1) 0%,
+        transparent 40%
+      );
+}
+
+/* --- (Opcional) Mantenemos tu linea de blur si te gustaba --- */
+.layerBlur {
+  height: 600px;
+  width: 2px; /* Más fino */
+  position: absolute;
+  top: 10%;
+  right: 20%;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 120px 60px rgba(138, 43, 226, 0.15); /* Glow Violeta */
+  rotate: -30deg;
+  filter: blur(50px);
+  opacity: 0.6;
+}
+
+/* --- CONTENIDO --- */
+.contentContainer {
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.cardsSection {
+  margin-top: 5rem;
+}

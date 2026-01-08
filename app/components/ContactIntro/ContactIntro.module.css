@@ -1,0 +1,64 @@
+.h1Intro {
+  font-size: 4rem; /* Un poco más grande para llenar pantalla */
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0;
+
+  /* Gradiente de texto */
+  background: linear-gradient(to bottom, #ffffff, #888888);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro {
+  position: relative;
+  width: 100vw;
+  /* CAMBIO CLAVE: Pantalla completa */
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ESTILO DE FONDO */
+  background-color: #030303;
+  /* Bordes sutiles para delimitar el "capítulo" */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* Gradiente sutil un poco más amplio */
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.04) 0%,
+    transparent 70%
+  );
+}
+
+.container {
+  text-align: center;
+  padding: 0 2rem;
+  max-width: 1200px;
+}
+
+.label {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 1rem;
+  color: var(--neon-cyan);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  /* En móvil quizás no quieras 100vh si hay barras de navegador, 
+     pero 90vh o min-height funcionan bien */
+  .intro {
+    height: 90vh;
+  }
+  .h1Intro {
+    font-size: 2.5rem;
+  }
+}
